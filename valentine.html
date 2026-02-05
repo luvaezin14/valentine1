@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Can't Say No 😈💘</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.25);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 360px;
+        color: white;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 10px;
+        position: relative;
+    }
+
+    .yes {
+background: #ff4d6d;
+        color: white;
+    }
+
+    .no {
+        background: white;
+        color: #ff4d6d;
+        position: absolute;
+    }
+
+    #response {
+        margin-top: 15px;
+        font-size: 20px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 22px;
+        animation: float 6s linear infinite;
+        color: rgba(255,255,255,0.8);
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💕 Can I ask you something?💕</h1>
+
+    <p>
+        <strong>Jasu</strong> will you be my valentine?  
+        <strong></strong> 💘
+    </p>
+
+    <p>Please say yes💖</p>
+
+    <button class="yes" onclick="yesClick()">Yes 💕</button>
+    <button class="no" id="noBtn">No 😢</button>
+
+    <p id="response"></p>
+</div>
+
+<script>
+    // YES button
+    function yesClick() {
+        document.getElementById("response").innerHTML =
+            "💍 YAY!! You're the best I lovee you alottt my love 💕 Best Valentine ever 😍";
+    }
+
+    // NO button runs away forever
+    const noBtn = document.getElementById("noBtn");
+
+    function moveButton() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
